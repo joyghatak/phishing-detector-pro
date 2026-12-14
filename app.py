@@ -63,13 +63,13 @@ with st.sidebar:
     with tab_about:
         st.markdown("### 🔐 AI Phishing Detector Pro")
         st.write("""
-**Ultra-secure 3-layer detection system:**
+**Three-stage URL screening prototype:**
 
 - **Layer 1**: Blacklist Check (Known threats)
 - **Layer 2**: Whitelist Verification (Trusted domains)
 - **Layer 3**: ML Model (RandomForest Retrained)
 
-Real-time protection against phishing and spoofing.
+Combines local threat-list checks, URL features, and a machine-learning signal. Results are not security guarantees.
         """)
         st.divider()
         st.markdown("**Model Info**")
@@ -100,7 +100,7 @@ st.markdown("""
 
 # ====================== HEADER ======================
 st.markdown('<div class="big-title">🔐 AI Phishing Detector Pro</div>', unsafe_allow_html=True)
-st.caption("3-Layer Real-time Protection • RandomForest Retrained")
+st.caption("Threat-list checks • URL features • Random Forest")
 
 st.divider()
 
@@ -135,7 +135,7 @@ if check_button and url.strip():
                 st.markdown('<div class="result-card phishing-card">', unsafe_allow_html=True)
                 st.error("🚨 **PHISHING DETECTED** - Blacklist Match")
                 c1, c2, c3 = st.columns(3)
-                c1.metric("Confidence", "100%", "Guaranteed Malicious")
+                c1.metric("Signal", "Blacklist match", "Listed in the local threat list")
                 c2.metric("Detection Layer", "Layer 1", "Blacklist")
                 c3.metric("Threat Level", "CRITICAL", "✗")
                 st.subheader("⛔ Recommended Actions:")
@@ -150,9 +150,9 @@ if check_button and url.strip():
             domain = urlparse(url.lower()).netloc
             if is_legitimate_domain(domain):
                 st.markdown('<div class="result-card legitimate-card">', unsafe_allow_html=True)
-                st.success("✅ **LEGITIMATE WEBSITE** - Whitelist Match")
+                st.success("ℹ️ **TRUSTED-DOMAIN MATCH** - Review the URL independently")
                 c1, c2, c3 = st.columns(3)
-                c1.metric("Confidence", "100%", "Guaranteed Safe")
+                c1.metric("Signal", "Trusted-domain match", "Not a safety guarantee")
                 c2.metric("Detection Layer", "Layer 2", "Whitelist")
                 c3.metric("Threat Level", "SAFE", "✓")
                 st.balloons()
