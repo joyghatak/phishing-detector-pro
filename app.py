@@ -145,7 +145,7 @@ if check_button and url.strip():
                 st.markdown('</div>', unsafe_allow_html=True)
                 st.stop()
 
-            # Layer 2: Whitelist
+            # Layer 2: Trusted-domain list
             progress.progress(66)
             domain = urlparse(url.lower()).netloc
             if is_legitimate_domain(domain):
@@ -154,13 +154,13 @@ if check_button and url.strip():
                 c1, c2, c3 = st.columns(3)
                 c1.metric("Signal", "Trusted-domain match", "Not a safety guarantee")
                 c2.metric("Detection Layer", "Layer 2", "Whitelist")
-                c3.metric("Threat Level", "SAFE", "✓")
+                c3.metric("Threat Level", "REVIEW", "Verify independently")
                 st.balloons()
                 progress.progress(100)
                 st.markdown('</div>', unsafe_allow_html=True)
                 st.stop()
 
-            # Layer 3: ML Model + Manual Rule
+            # Layer 3: ML model + heuristic rule
             progress.progress(90)
             features_df = pd.DataFrame([features], columns=[
                 "url_length", "domain_length", "path_length", "num_dots", "num_hyphens",
@@ -194,7 +194,7 @@ if check_button and url.strip():
                 st.markdown('<div class="result-card phishing-card">', unsafe_allow_html=True)
                 st.error("🚨 **PHISHING WEBSITE DETECTED** - ML Model")
                 c1, c2, c3 = st.columns(3)
-                c1.metric("Confidence", f"{confidence:.1f}%", "High Risk")
+                c1.metric("Model score", f"{confidence:.1f}%", "Uncalibrated score")
                 c2.metric("Detection Layer", "Layer 3", "ML Model")
                 c3.metric("Threat Level", "HIGH", "✗")
                 
@@ -215,9 +215,9 @@ if check_button and url.strip():
                 st.markdown('</div>', unsafe_allow_html=True)
             else:
                 st.markdown('<div class="result-card legitimate-card">', unsafe_allow_html=True)
-                st.success("✅ **LEGITIMATE WEBSITE** - ML Model")
+                st.success("ℹ️ **LOWER-RISK MODEL SIGNAL** - Verify independently")
                 c1, c2, c3 = st.columns(3)
-                c1.metric("Confidence", f"{confidence:.1f}%", "Safe")
+                c1.metric("Model score", f"{confidence:.1f}%", "Uncalibrated score")
                 c2.metric("Detection Layer", "Layer 3", "ML Model")
                 c3.metric("Threat Level", "LOW", "✓")
                 st.balloons()
@@ -226,4 +226,4 @@ if check_button and url.strip():
     except Exception as e:
         st.error(f"❌ Analysis error: {str(e)}")
 
-st.caption("🔐 AI Phishing Detector Pro • Real-time URL Protection • March 2026")
+st.caption("AI Phishing Detector Pro • URL risk screening prototype")
